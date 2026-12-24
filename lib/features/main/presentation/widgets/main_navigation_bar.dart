@@ -14,16 +14,15 @@ class MainNavigationBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return NavigationBarTheme(
       data: NavigationBarThemeData(
-        labelTextStyle: WidgetStatePropertyAll(
-          TextStyle(fontSize:10)
-        )
+        labelTextStyle: WidgetStatePropertyAll(TextStyle(fontSize: 10)),
       ),
+
       child: NavigationBar(
         selectedIndex: selectedIndex,
         onDestinationSelected: onDestinationSelected,
         backgroundColor: Colors.white,
         indicatorColor: Colors.white,
-      
+
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),

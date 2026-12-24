@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:linkedin_ui_clone/features/home/presentation/screens/home_screen.dart';
+import 'package:linkedin_ui_clone/features/jobs/presentation/jobs_screen.dart';
 import 'package:linkedin_ui_clone/features/main/presentation/widgets/main_app_bar.dart';
 import 'package:linkedin_ui_clone/features/main/presentation/widgets/main_navigation_bar.dart';
+import 'package:linkedin_ui_clone/features/more/presentation/screens/more_screen.dart';
+import 'package:linkedin_ui_clone/features/network/presentation/network_screen.dart';
+import 'package:linkedin_ui_clone/features/notification/presentation/notification_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -11,6 +16,8 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
+
+  bool _isNavigationVisible = true;
 
   late final PageController _pageController;
 
@@ -26,9 +33,18 @@ class _MainScreenState extends State<MainScreen> {
     super.dispose();
   }
 
+  void _toggleNavigation(bool isVisible) {
+    if (_isNavigationVisible == isVisible) return;
+
+    setState(() {
+      _isNavigationVisible = isVisible;
+    });
+  }
+
   void _onDestinationSelected(int index) {
     setState(() {
       _currentIndex = index;
+      _isNavigationVisible = true;
     });
 
     _pageController.jumpToPage(index);
@@ -37,21 +53,53 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: MainAppBar(currentIndex: _currentIndex),
-      body: PageView(
-        controller: _pageController,
-        physics: const NeverScrollableScrollPhysics(),
-        children: const [
-          Center(child: Text('Home')),
-          Center(child: Text('Jobs')),
-          Center(child: Text('Network')),
-          Center(child: Text('Notifications')),
-          Center(child: Text('More')),
-        ],
-      ),
-      bottomNavigationBar: MainNavigationBar(
-        selectedIndex: _currentIndex,
-        onDestinationSelected: _onDestinationSelected,
+      body: SafeArea(
+        child: Column(
+          children: [
+            AnimatedSize(
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeInOut,
+              alignment: Alignment.topCenter,
+              child: ClipRect(
+                child: SizedBox(
+                  height: _isNavigationVisible ? kToolbarHeight : 0,
+                  child: MainAppBar(currentIndex: _currentIndex),
+                ),
+              ),
+            ),
+            Expanded(
+              child: PageView(
+                controller: _pageController,
+                physics: const NeverScrollableScrollPhysics(),
+                children: [
+                  HomeScreen(onNavigationVisibilityChanged: _toggleNavigation),
+                  JobsScreen(onNavigationVisibilityChanged: _toggleNavigation),
+                  NetworkScreen(
+                    onNavigationVisibilityChanged: _toggleNavigation,
+                  ),
+                  NotificationsScreen(
+                    onNavigationVisibilityChanged: _toggleNavigation,
+                  ),
+                  MoreScreen(onNavigationVisibilityChanged: _toggleNavigation),
+                ],
+              ),
+            ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeInOut,
+              alignment: Alignment.bottomCenter,
+              child: ClipRect(
+                child: SizedBox(
+                  height: _isNavigationVisible ? null : 0,
+                  child: MainNavigationBar(
+                    selectedIndex: _currentIndex,
+                    onDestinationSelected: _onDestinationSelected,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
