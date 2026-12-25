@@ -19,6 +19,7 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       automaticallyImplyLeading: false,
       //  titleSpacing: 12,
+      backgroundColor: Colors.white,
       title: Row(
         children: [
           const CircleAvatar(
