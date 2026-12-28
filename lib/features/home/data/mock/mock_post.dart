@@ -1,5 +1,3 @@
-
-
 import 'package:linkedin_ui_clone/features/home/data/model/post_model.dart';
 
 const List<PostModel> mockPosts = [
@@ -16,7 +14,7 @@ const List<PostModel> mockPosts = [
     commentsCount: 18,
     repostsCount: 7,
   ),
-   PostModel(
+  PostModel(
     userName: 'Mohammed Khaled',
     userImage: 'assets/images/users/user_3.jpg',
     userTitle: 'Software Engineer',
@@ -41,5 +39,4 @@ const List<PostModel> mockPosts = [
     commentsCount: 12,
     repostsCount: 4,
   ),
- 
 ];

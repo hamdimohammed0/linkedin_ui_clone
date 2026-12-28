@@ -36,6 +36,29 @@ This project aims to replicate the main UI components of the LinkedIn mobile app
 - Used `ListView.separated` to display posts.
 - Added a light gray background with white post cards.
 
+### Jobs
+- Implemented a LinkedIn-style Jobs screen.
+- Created a `JobModel` to represent job data.
+- Used mock data to display job listings.
+- Created reusable widgets:
+  - `JobCard`
+  - `JobList`
+  - `JobOptions`
+  - `JobSectionHeader`
+- Displayed job details including title, company, location, salary, and applicant information when available.
+- Added company logos using local assets.
+- Implemented job dismissal using the dismiss button.
+- Used `ListView` to display a scrollable list of jobs.
+- Added an Easy Apply indicator when applicable.
+
+## 📸 Screenshots
+
+### Home
+![Home Screen](screenshots/home.png)
+
+### Jobs
+![Jobs Screen](screenshots/jobs.png)
+
 ## 🛠️ Technologies & Packages
 
 - Flutter
@@ -44,6 +67,7 @@ This project aims to replicate the main UI components of the LinkedIn mobile app
 - StatefulWidget
 - PageView & PageController
 - NotificationListener
+- ListView & ListView.separated
 - Local Assets
 
 ## 📂 Project Structure
@@ -68,12 +92,19 @@ lib/
 │   ├── home/
 │   │   ├── data/
 │   │   │   ├── mock/
-│   │   │   └── models/
+│   │   │   └── model/
 │   │   └── presentation/
 │   │       ├── screens/
 │   │       └── widgets/
 │   │
 │   ├── jobs/
+│   │   ├── data/
+│   │   │   ├── mock/
+│   │   │   └── model/
+│   │   └── presentation/
+│   │       ├── screens/
+│   │       └── widgets/
+│   │
 │   ├── network/
 │   ├── notification/
 │   └── more/
@@ -86,7 +117,7 @@ lib/
 1. Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/hamdimohammed0/linkedin_ui_clone.git
 ```
 
 2. Navigate to the project directory:
@@ -109,9 +140,11 @@ flutter run
 
 ## 📝 Project Status
 
-The main navigation structure and Home Feed UI have been implemented.
-
-Other sections are currently being developed.
+- Main navigation structure: Completed.
+- Scroll-based navigation visibility: Completed.
+- Home Feed UI: Completed.
+- Jobs UI: Completed.
+- Network, Notifications, and More: Pending implementation.
 
 ---
 

@@ -13,7 +13,7 @@ class HomeScreen extends StatelessWidget {
     return ScrollVisibilityListener(
       onVisibilityChanged: onNavigationVisibilityChanged,
       child: Container(
-         color: const Color(0xFFF3F2EF),
+        color: const Color(0xFFF3F2EF),
         child: ListView.separated(
           itemCount: mockPosts.length,
           separatorBuilder: (context, index) => const SizedBox(height: 8),
