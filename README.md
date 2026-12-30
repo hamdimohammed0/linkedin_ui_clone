@@ -51,13 +51,41 @@ This project aims to replicate the main UI components of the LinkedIn mobile app
 - Used `ListView` to display a scrollable list of jobs.
 - Added an Easy Apply indicator when applicable.
 
+### Network
+- Implemented a LinkedIn-style Network screen.
+- Created a `NetworkPersonModel` to represent suggested people.
+- Used mock data to display network suggestions.
+- Created reusable widgets:
+  - `InviteColleaguesSection`
+  - `InvitationsSection`
+  - `NetworkOverview`
+  - `PeopleSectionHeader`
+  - `NetworkPersonCard`
+  - `NetworkPeopleList`
+- Added an invitation section with an Import Contacts button.
+- Displayed network statistics, including Connections, Following, and Invitations Sent.
+- Implemented horizontally scrollable people suggestion cards.
+- Added Connect and Pending button states.
+- Implemented dismiss functionality to remove people suggestions.
+- Used `StatefulWidget` and `setState` to manage local UI interactions.
+- Added local profile images using assets.
+- Integrated scroll-based AppBar and NavigationBar visibility.
+
+
 ## 📸 Screenshots
 
-### Home
-![Home Screen](screenshots/home.png)
+<p >
+  <img src="screenshots/home.png" width="250">
+     &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/jobs.png" width="250">
+     &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/network_top.png" width="250">
+     &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="screenshots/network_people.png" width="250">
+     &nbsp;&nbsp;&nbsp;&nbsp;
+</p>
+<br>
 
-### Jobs
-![Jobs Screen](screenshots/jobs.png)
 
 ## 🛠️ Technologies & Packages
 
@@ -65,9 +93,11 @@ This project aims to replicate the main UI components of the LinkedIn mobile app
 - Dart
 - Material 3
 - StatefulWidget
+- setState
 - PageView & PageController
 - NotificationListener
 - ListView & ListView.separated
+- Mock Data
 - Local Assets
 
 ## 📂 Project Structure
@@ -106,6 +136,13 @@ lib/
 │   │       └── widgets/
 │   │
 │   ├── network/
+│   │   ├── data/
+│   │   │   ├── mock/
+│   │   │   └── model/
+│   │   └── presentation/
+│   │       ├── screens/
+│   │       └── widgets/
+│   │
 │   ├── notification/
 │   └── more/
 │
@@ -144,7 +181,9 @@ flutter run
 - Scroll-based navigation visibility: Completed.
 - Home Feed UI: Completed.
 - Jobs UI: Completed.
-- Network, Notifications, and More: Pending implementation.
+- Network UI: Completed.
+- Notifications UI: Pending implementation.
+- More UI: Pending implementation.
 
 ---
 

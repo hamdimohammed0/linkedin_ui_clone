@@ -4,7 +4,7 @@ import 'package:linkedin_ui_clone/features/jobs/presentation/screens/jobs_screen
 import 'package:linkedin_ui_clone/features/main/presentation/widgets/main_app_bar.dart';
 import 'package:linkedin_ui_clone/features/main/presentation/widgets/main_navigation_bar.dart';
 import 'package:linkedin_ui_clone/features/more/presentation/screens/more_screen.dart';
-import 'package:linkedin_ui_clone/features/network/presentation/network_screen.dart';
+import 'package:linkedin_ui_clone/features/network/presentation/screens/network_screen.dart';
 import 'package:linkedin_ui_clone/features/notification/presentation/notification_screen.dart';
 
 class MainScreen extends StatefulWidget {
