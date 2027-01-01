@@ -71,6 +71,19 @@ This project aims to replicate the main UI components of the LinkedIn mobile app
 - Added local profile images using assets.
 - Integrated scroll-based AppBar and NavigationBar visibility.
 
+### Notifications
+- Implemented a LinkedIn-style notifications feed.
+- Created a `NotificationModel` to represent notification data.
+- Used mock data to display different notification types.
+- Added filter options (All, Jobs, My posts, Mentions).
+- Created reusable widgets:
+  - `NotificationFilter`
+  - `NotificationCard`
+  - `NotificationList`
+- Added notification action buttons (View job).
+- Implemented notification options using BottomSheet.
+- Used `StatefulWidget` and `setState` to manage filter selection.
+- Integrated scroll-based AppBar and NavigationBar visibility.
 
 ## 📸 Screenshots
 
@@ -81,11 +94,14 @@ This project aims to replicate the main UI components of the LinkedIn mobile app
      &nbsp;&nbsp;&nbsp;&nbsp;
   <img src="screenshots/network_top.png" width="250">
      &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="screenshots/network_people.png" width="250">
-     &nbsp;&nbsp;&nbsp;&nbsp;
 </p>
 <br>
-
+<p>
+   <img src="screenshots/network_people.png" width="250">
+     &nbsp;&nbsp;&nbsp;&nbsp;
+   <img src="screenshots/notification.png" width="250">
+     &nbsp;&nbsp;&nbsp;&nbsp;
+</p>
 
 ## 🛠️ Technologies & Packages
 
@@ -144,6 +160,12 @@ lib/
 │   │       └── widgets/
 │   │
 │   ├── notification/
+│   │   ├── data/
+│   │   │   ├── mock/
+│   │   │   └── model/
+│   │   └── presentation/
+│   │       ├── screens/
+│   │       └── widgets/
 │   └── more/
 │
 └── main.dart
@@ -182,7 +204,7 @@ flutter run
 - Home Feed UI: Completed.
 - Jobs UI: Completed.
 - Network UI: Completed.
-- Notifications UI: Pending implementation.
+- Notifications UI: Completed.
 - More UI: Pending implementation.
 
 ---
