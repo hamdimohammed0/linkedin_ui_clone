@@ -85,6 +85,9 @@ This project aims to replicate the main UI components of the LinkedIn mobile app
 - Used `StatefulWidget` and `setState` to manage filter selection.
 - Integrated scroll-based AppBar and NavigationBar visibility.
 
+### More
+- Implemented a menu screen with Puzzle Games, Admin Center, Groups, Events, and Newsletters.
+
 ## 📸 Screenshots
 
 <p >
@@ -100,6 +103,8 @@ This project aims to replicate the main UI components of the LinkedIn mobile app
    <img src="screenshots/network_people.png" width="250">
      &nbsp;&nbsp;&nbsp;&nbsp;
    <img src="screenshots/notification.png" width="250">
+     &nbsp;&nbsp;&nbsp;&nbsp;
+   <img src="screenshots/more.png" width="250">
      &nbsp;&nbsp;&nbsp;&nbsp;
 </p>
 
@@ -167,6 +172,9 @@ lib/
 │   │       ├── screens/
 │   │       └── widgets/
 │   └── more/
+│   │   └── presentation/
+│   │       ├── screens/
+│   │       └── widgets/
 │
 └── main.dart
 ```
@@ -205,7 +213,7 @@ flutter run
 - Jobs UI: Completed.
 - Network UI: Completed.
 - Notifications UI: Completed.
-- More UI: Pending implementation.
+- More UI: Completed.
 
 ---
 
